@@ -3,6 +3,7 @@
 </p>
 
 <p align="center">
+  <a href="https://www.tradingview.com/script/FI55pJzg-Volume-Profile-LVN/"><img src="https://img.shields.io/badge/TradingView-Use%20on%20chart-2962FF?logo=tradingview&logoColor=white" alt="Use on chart in TradingView"></a>
   <a href="Volume_Profile_LVN.pine"><img src="https://img.shields.io/badge/Pine%20Script-v6-00BCD4" alt="Pine Script v6"></a>
   <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.0.0-0097A7" alt="Version 1.0.0"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-CC%20BY--NC%204.0-F23645" alt="License CC BY-NC 4.0"></a>
@@ -25,6 +26,15 @@ Volume Profile LVN is a TradingView indicator that finds the swings in a trend, 
 - **Lower timeframe data.** Profiles are built from smaller candles, chosen automatically for your chart.
 
 ## Installation
+
+**From TradingView (easiest)**
+
+1. Open [Volume Profile LVN on TradingView](https://www.tradingview.com/script/FI55pJzg-Volume-Profile-LVN/), published by ryanpradiatma, the author's TradingView account.
+2. Click **Use on chart**. You can also click **Add to favorites** to find it again later.
+
+**From the source code**
+
+Use this if you want to edit the script.
 
 1. Open [`Volume_Profile_LVN.pine`](Volume_Profile_LVN.pine) and click **Copy raw file**.
 2. In TradingView, open a chart and then the **Pine Editor**.

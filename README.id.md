@@ -19,6 +19,15 @@ Volume Profile LVN adalah indikator TradingView (Pine Script v6) yang mencari sw
 
 ## Cara pasang
 
+**Lewat TradingView (paling mudah)**
+
+1. Buka [Volume Profile LVN di TradingView](https://www.tradingview.com/script/FI55pJzg-Volume-Profile-LVN/), terbitan ryanpradiatma, akun TradingView pembuatnya.
+2. Klik **Use on chart**. Klik juga **Add to favorites** supaya mudah dicari lagi.
+
+**Lewat kode**
+
+Pakai cara ini kalau mau mengedit script-nya.
+
 1. Buka [`Volume_Profile_LVN.pine`](Volume_Profile_LVN.pine) lalu klik **Copy raw file**.
 2. Di TradingView, buka chart lalu **Pine Editor**.
 3. Buat indikator baru, hapus kode contohnya, lalu tempel kode ini.
