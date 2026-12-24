@@ -29,7 +29,7 @@ Volume Profile LVN is a TradingView indicator that finds the swings in a trend, 
 
 **From TradingView (easiest)**
 
-1. Open [Volume Profile LVN on TradingView](https://www.tradingview.com/script/FI55pJzg-Volume-Profile-LVN/), published by ryanpradiatma, the author's TradingView account.
+1. Open [Volume Profile LVN on TradingView](https://www.tradingview.com/script/FI55pJzg-Volume-Profile-LVN/).
 2. Click **Use on chart**. You can also click **Add to favorites** to find it again later.
 
 **From the source code**
