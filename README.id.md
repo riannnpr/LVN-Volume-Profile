@@ -108,7 +108,7 @@ Ada bug atau ide? [Buka issue](../../issues) dengan simbol, timeframe, dan scree
 
 ## Lisensi
 
-© 2026 **riannnpr**. Lisensi [Creative Commons Attribution-NonCommercial 4.0 International](LICENSE) (CC BY-NC 4.0).
+© 2026 **riannnpr** (ryanpradiatma di TradingView). Lisensi [Creative Commons Attribution-NonCommercial 4.0 International](LICENSE) (CC BY-NC 4.0).
 
 - **Boleh** disalin, diedit, dan dibagikan.
 - **Wajib** mencantumkan **riannnpr** dan [@riannnpr](https://x.com/riannnpr), menautkan lisensinya, dan menyebutkan perubahannya.

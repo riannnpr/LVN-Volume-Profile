@@ -152,7 +152,7 @@ Found a bug or have an idea? [Open an issue](../../issues) with your symbol, tim
 
 ## License
 
-© 2026 **riannnpr**. Licensed under [Creative Commons Attribution-NonCommercial 4.0 International](LICENSE) (CC BY-NC 4.0).
+© 2026 **riannnpr** (ryanpradiatma on TradingView). Licensed under [Creative Commons Attribution-NonCommercial 4.0 International](LICENSE) (CC BY-NC 4.0).
 
 | You may | You must | You may not |
 | --- | --- | --- |
