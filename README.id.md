@@ -43,7 +43,7 @@ Volume Profile LVN adalah indikator TradingView (Pine Script v6) yang mencari sw
 | Setting | Bawaan | Keterangan |
 | --- | --- | --- |
 | **Swing & Trend** | | |
-| Swing Lookback | `50` | Jumlah bar di kiri dan kanan untuk mengesahkan swing. Makin besar, makin sedikit swing. |
+| Swing Lookback | `15` | Jumlah bar di kiri dan kanan untuk mengesahkan swing. Makin besar, makin sedikit swing. |
 | Legs to profile | `With trend` | Hanya leg searah trend, atau `All legs` untuk semua leg. |
 | Profiles to keep | `5` | Jumlah profile sah terbaru yang ditampilkan. |
 | Show live (unconfirmed) leg | Aktif | Menampilkan leg yang masih berjalan. |
@@ -82,7 +82,7 @@ Warna profile, background, POC, VAH / VAL, dan LVN juga bisa diganti.
 ## Tanya jawab
 
 **Apakah repaint?**
-Leg live bisa berubah sampai swing-nya sah, dan bisa dimatikan. Swing baru sah setelah lookback terlewati (bawaan 50 bar), jadi profile yang sah muncul setelah pergerakannya selesai. Kalau harga lalu melewati swing yang sudah sah sebelum ada swing lawan, leg itu digambar ulang sampai titik ekstrem barunya.
+Leg live bisa berubah sampai swing-nya sah, dan bisa dimatikan. Swing baru sah setelah lookback terlewati (bawaan 15 bar), jadi profile yang sah muncul setelah pergerakannya selesai. Kalau harga lalu melewati swing yang sudah sah sebelum ada swing lawan, leg itu digambar ulang sampai titik ekstrem barunya.
 
 **Simbolku tidak punya data volume. Tetap bisa?**
 Bisa. Profile memakai jumlah candle di setiap harga sebagai gantinya.

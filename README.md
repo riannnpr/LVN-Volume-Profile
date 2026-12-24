@@ -52,7 +52,7 @@ Volume Profile LVN is a TradingView indicator that finds the swings in a trend, 
 
 | Setting | Default | Description |
 | --- | --- | --- |
-| Swing Lookback | `50` | Bars needed on each side to confirm a swing. Higher means fewer swings. |
+| Swing Lookback | `15` | Bars needed on each side to confirm a swing. Higher means fewer swings. |
 | Legs to profile | `With trend` | `With trend` profiles only legs in the trend direction. `All legs` profiles every leg. |
 | Profiles to keep | `5` | Number of recent confirmed profiles kept on the chart. |
 | Show live (unconfirmed) leg | On | Draws the leg that is still forming. |
@@ -125,7 +125,7 @@ If that timeframe is larger than your chart's own, the chart's timeframe is used
 ## FAQ
 
 **Does it repaint?**
-The live leg can change until its swing is confirmed, and you can turn it off. A swing is confirmed only after the lookback has passed (50 bars by default), so confirmed profiles appear after the move. If price then goes beyond a confirmed swing before an opposite one forms, that leg is redrawn to the new extreme.
+The live leg can change until its swing is confirmed, and you can turn it off. A swing is confirmed only after the lookback has passed (15 bars by default), so confirmed profiles appear after the move. If price then goes beyond a confirmed swing before an opposite one forms, that leg is redrawn to the new extreme.
 
 **My symbol has no volume. Does it still work?**
 Yes. The profile then counts candles at each price instead of volume.

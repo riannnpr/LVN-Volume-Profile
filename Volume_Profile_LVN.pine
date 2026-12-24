@@ -11,7 +11,7 @@ indicator("Volume Profile LVN", "Volume Profile LVN", overlay = true, max_boxes_
 
 // ───────────────────────── Settings
 string G1 = "Swing & Trend"
-int    swingLen  = input.int(50, "Swing Lookback", minval = 3, maxval = 500, group = G1, tooltip = "Jumlah bar di kiri dan kanan untuk mengesahkan swing high/low. Makin besar, makin sedikit swing.")
+int    swingLen  = input.int(15, "Swing Lookback", minval = 3, maxval = 500, group = G1, tooltip = "Jumlah bar di kiri dan kanan untuk mengesahkan swing high/low. Makin besar, makin sedikit swing.")
 string legMode   = input.string("With trend", "Legs to profile", options = ["With trend", "All legs"], group = G1, tooltip = "With trend: bearish hanya leg turun, bullish hanya leg naik.")
 int    maxLegs   = input.int(5, "Profiles to keep", minval = 1, maxval = 40, group = G1)
 bool   showLive  = input.bool(true, "Show live (unconfirmed) leg", group = G1, tooltip = "Leg yang ujungnya belum sah. Bisa berubah selama swing belum terkonfirmasi.")
