@@ -1,27 +1,27 @@
 // This work is licensed under Attribution-NonCommercial 4.0 International (CC BY-NC 4.0) https://creativecommons.org/licenses/by-nc/4.0/
 // © riannnpr
 // X: @riannnpr (https://x.com/riannnpr)
-// Boleh disalin dan diedit, asal tetap mencantumkan © riannnpr dan X @riannnpr. Tidak untuk diperjualbelikan.
+// Free to copy and edit as long as credit to © riannnpr and X @riannnpr is kept. Not for sale.
 
 //@version=6
 // Volume Profile LVN
-// Downtrend: profile ditarik dari swing high ke swing low. Uptrend: dari swing low ke swing high.
-// LVN (Low Volume Node) = lembah volume yang paling dekat dengan POC, diperpanjang ke kanan sampai ditembus.
+// Downtrend: the profile runs from swing high to swing low. Uptrend: from swing low to swing high.
+// LVN (Low Volume Node) = the volume valley closest to the POC, extended to the right until it is broken.
 indicator("Volume Profile LVN", "Volume Profile LVN", overlay = true, max_boxes_count = 500, max_lines_count = 500, max_polylines_count = 100)
 
 // ───────────────────────── Settings
 string G1 = "Swing & Trend"
-int    swingLen  = input.int(15, "Swing Lookback", minval = 3, maxval = 500, group = G1, tooltip = "Jumlah bar di kiri dan kanan untuk mengesahkan swing high/low. Makin besar, makin sedikit swing.")
-string legMode   = input.string("With trend", "Legs to profile", options = ["With trend", "All legs"], group = G1, tooltip = "With trend: bearish hanya leg turun, bullish hanya leg naik.")
+int    swingLen  = input.int(15, "Swing Lookback", minval = 3, maxval = 500, group = G1, tooltip = "Bars needed on the left and right to confirm a swing high/low. Higher means fewer swings.")
+string legMode   = input.string("With trend", "Legs to profile", options = ["With trend", "All legs"], group = G1, tooltip = "With trend: only down legs in a downtrend, only up legs in an uptrend. All legs: every leg.")
 int    maxLegs   = input.int(5, "Profiles to keep", minval = 1, maxval = 40, group = G1)
-bool   showLive  = input.bool(true, "Show live (unconfirmed) leg", group = G1, tooltip = "Leg yang ujungnya belum sah. Bisa berubah selama swing belum terkonfirmasi.")
+bool   showLive  = input.bool(true, "Show live (unconfirmed) leg", group = G1, tooltip = "The leg whose end is not confirmed yet. It can change until the swing is confirmed.")
 int    calcBars  = input.int(5000, "Bars to calculate", minval = 500, maxval = 9000, step = 500, group = G1)
 
 string G2 = "Volume Profile"
 int    rowsN     = input.int(100, "Rows", minval = 20, maxval = 400, group = G2)
 float  vaPct     = input.float(70, "Value Area %", minval = 10, maxval = 99, group = G2)
 float  widthPct  = input.float(35, "Width % of leg", minval = 5, maxval = 100, group = G2)
-bool   autoLtf   = input.bool(true, "Auto lower timeframe", group = G2, tooltip = "Chart s/d 15M memakai data 1M, 1H memakai 3M, 4H memakai 15M, 1D memakai 1H.")
+bool   autoLtf   = input.bool(true, "Auto lower timeframe", group = G2, tooltip = "Charts up to 15m use 1m data, up to 1H use 3m, up to 4H use 15m, up to 1D use 1H, above 1D use 4H.")
 string manLtf    = input.timeframe("1", "Manual lower timeframe", group = G2)
 color  colProf   = input.color(#00BCD4, "Profile", group = G2, inline = "c1")
 color  colBg     = input.color(color.new(#00BCD4, 92), "Background", group = G2, inline = "c1")
@@ -30,12 +30,12 @@ color  colVa     = input.color(#FFFFFF, "VAH / VAL", group = G2, inline = "c2")
 
 string G3 = "LVN"
 bool   showLvn   = input.bool(true, "Show LVN", group = G3)
-string lvnSide   = input.string("Both sides", "Side of POC", options = ["Both sides", "Premium / discount only"], group = G3, tooltip = "Premium / discount only: leg bearish hanya LVN di atas POC (area sell), leg bullish hanya LVN di bawah POC (area buy).")
-int    lvnMax    = input.int(1, "Max LVN per side", minval = 1, maxval = 5, group = G3, tooltip = "Dihitung mulai dari yang paling dekat dengan POC.")
-float  lvnDepth  = input.float(10, "Min valley depth (% of POC)", minval = 1, maxval = 80, group = G3, tooltip = "Makin besar, hanya lembah volume yang jelas yang ditandai.")
+string lvnSide   = input.string("Both sides", "Side of POC", options = ["Both sides", "Premium / discount only"], group = G3, tooltip = "Premium / discount only: bearish legs keep only the LVN above the POC, bullish legs only the LVN below the POC.")
+int    lvnMax    = input.int(1, "Max LVN per side", minval = 1, maxval = 5, group = G3, tooltip = "Counted from the LVN closest to the POC.")
+float  lvnDepth  = input.float(10, "Min valley depth (% of POC)", minval = 1, maxval = 80, group = G3, tooltip = "Higher values mark only the clearer volume valleys.")
 float  lvnThick  = input.float(4, "Max zone height (% of leg)", minval = 1, maxval = 20, group = G3)
 int    smoothR   = input.int(1, "Smoothing (rows)", minval = 0, maxval = 10, group = G3)
-bool   showBroken = input.bool(true, "Show broken LVN", group = G3, tooltip = "Broken = body candle (open dan close) seluruhnya sudah melewati zona. Aktif: tampil dengan garis putus-putus. Nonaktif: disembunyikan.")
+bool   showBroken = input.bool(true, "Show broken LVN", group = G3, tooltip = "Broken = the full candle body (open and close) is beyond the zone. On: shown with a dashed border. Off: hidden.")
 color  colBear   = input.color(#F23645, "Bearish LVN", group = G3, inline = "c3")
 color  colBull   = input.color(#0097A7, "Bullish LVN", group = G3, inline = "c3")
 
@@ -63,7 +63,7 @@ type Zone
     float bot
     bool active
 
-// Leg menyimpan titiknya dulu; gambarnya baru dibuat kalau memang akan tampil
+// A leg stores its points first; it is drawn only if it will be shown
 type Leg
     int a
     int b
@@ -94,8 +94,8 @@ if inRange
         bars.shift()
 
 // ───────────────────────── Profile functions
-// Volume tiap candle kecil dibagi rata ke semua baris harga yang dilewatinya.
-// Baris yang terlewati penuh dicatat di "full" (selisih awal/akhir), jadi biayanya sama untuk candle pendek maupun panjang.
+// The volume of each small candle is spread evenly over the price rows it covers.
+// Fully covered rows are stored in "full" as start/end differences, so short and long candles cost the same.
 buildVol(array<Bar> src, int a, int b, float hi, float lo, bool useVol) =>
     array<float> vol = array.new<float>(rowsN, 0.0)
     array<float> full = array.new<float>(rowsN, 0.0)
@@ -128,7 +128,7 @@ buildVol(array<Bar> src, int a, int b, float hi, float lo, bool useVol) =>
                             if r1 - r0 > 1
                                 full.set(r0 + 1, full.get(r0 + 1) + d * step)
                                 full.set(r1, full.get(r1) - d * step)
-    // Sisa pembulatan dibuang supaya baris kosong tetap benar-benar nol
+    // Drop rounding residue so empty rows stay exactly zero
     float eps = total * 1e-10
     float run = 0.0
     for r = 0 to rowsN - 1
@@ -167,7 +167,7 @@ valueArea(array<float> vol, int poc) =>
             acc += vd
     [up, dn]
 
-// Berjalan menjauhi POC: lembah sah kalau volume naik lagi minimal sebesar "prom" setelah titik terendahnya
+// Walk away from the POC: a valley is valid once volume rises again by at least "prom" from its low
 findValleys(array<float> s, int poc, int dir, float prom) =>
     array<int> res = array.new<int>()
     int n = s.size()
@@ -216,7 +216,7 @@ zoneRows(array<float> s, int mid, float limit) =>
 isBroken(bool down, float top, float bot, float o, float c) =>
     down ? math.min(o, c) > top : math.max(o, c) < bot
 
-// Zona aktif diperpanjang ke bar sekarang; tembus hanya dinilai dari candle yang sudah close
+// Extend active zones to the current bar; a break is judged only on closed candles
 stepLeg(Leg g, int idx, float o, float c, bool closed) =>
     if g.drawn
         bool down = g.pa > g.pb
@@ -259,7 +259,7 @@ drawLeg(array<Bar> src, Leg g, int nowIdx, bool closed) =>
         float lo = math.min(g.pa, g.pb)
         bool down = g.pa > g.pb
         array<float> vol = buildVol(src, a, b, hi, lo, true)
-        // Simbol tanpa data volume: pakai jumlah candle per harga
+        // Symbols without volume data: count candles at each price instead
         if vol.sum() <= 0
             vol := buildVol(src, a, b, hi, lo, false)
         float step = (hi - lo) / rowsN
@@ -297,7 +297,7 @@ drawLeg(array<Bar> src, Leg g, int nowIdx, bool closed) =>
                 mids.concat(findValleys(sm, poc, 1, prom))
             if lvnSide == "Both sides" or not down
                 mids.concat(findValleys(sm, poc, -1, prom))
-            // Cari candle yang menembus sejak leg selesai (candle yang belum close tidak dihitung)
+            // Find the candle that broke the zone since the leg ended (an open candle is not counted)
             int i0 = b + 1 - src.get(0).idx
             int i1 = src.size() - (closed ? 1 : 2)
             for m in mids
@@ -327,8 +327,8 @@ var float lastL = na
 float ph = ta.pivothigh(high, swingLen, swingLen)
 float pl = ta.pivotlow(low, swingLen, swingLen)
 
-// lastH = swing high yang menghasilkan swing low terakhir, lastL sebaliknya
-// Trend baru berganti kalau candle close menembus level itu, bukan karena pantulan kecil
+// lastH = the swing high that led to the last swing low, lastL is the opposite
+// The trend flips only when a candle closes beyond that level, not on a small pullback
 if barstate.isconfirmed
     if not na(lastH) and close > lastH
         trend := 1
@@ -340,11 +340,11 @@ if inRange
     Bar nowBar = bars.last()
     nowBar.trend := trend
 
-// Zona yang masih aktif diperpanjang
+// Extend the zones that are still active
 for g in legs
     stepLeg(g, bar_index, open, close, barstate.isconfirmed)
 
-// true kalau swing baru dipakai (swing searah yang lebih ekstrem menggantikan yang lama)
+// true if the new swing is used (a more extreme swing on the same side replaces the old one)
 addSwing(array<Swing> s, int idx, float price, bool isHigh) =>
     bool used = false
     if s.size() == 0
@@ -363,7 +363,7 @@ addSwing(array<Swing> s, int idx, float price, bool isHigh) =>
             s.shift()
     used
 
-// Titik ekstrem di antara dua bar (barA tidak ikut dihitung, barB ikut)
+// Extreme point between two bars (barA excluded, barB included)
 extremeIn(array<Bar> src, int barA, int barB, bool wantHigh) =>
     int bi = na
     float bp = na
@@ -380,7 +380,7 @@ extremeIn(array<Bar> src, int barA, int barB, bool wantHigh) =>
                     bi := k.idx
     [bi, bp]
 
-// Geser titik awal/akhir leg kalau di dalam leg ada harga yang lebih ekstrem
+// Move the start/end of the leg if a more extreme price exists inside it
 fixLeg(array<Bar> src, array<Swing> s) =>
     bool moved = false
     int n = s.size()
@@ -400,17 +400,17 @@ fixLeg(array<Bar> src, array<Swing> s) =>
                 b.price := pb
     moved
 
-// oldA = titik awal leg sebelum digeser fixLeg
+// oldA = start of the leg before fixLeg moved it
 newLeg(array<Leg> gs, array<Swing> s, int tr, int oldA, bool moved) =>
     int n = s.size()
     if n >= 2
         Swing a = s.get(n - 2)
         Swing b = s.get(n - 1)
-        // Ujung leg bergeser: buang versi sebelumnya
+        // The end of the leg moved: remove the previous version
         if gs.size() > 0
             if gs.last().a == oldA
                 eraseLeg(gs.pop())
-        // Titik awal bergeser: ujung leg sebelumnya ikut disambung ulang
+        // The start moved: reconnect the end of the previous leg
         if moved and n >= 3 and gs.size() > 0
             Swing a0 = s.get(n - 3)
             if gs.last().a == a0.idx
@@ -444,12 +444,12 @@ if barstate.isconfirmed
             newLeg(legs, sw, trendAtPivot, oldA, moved)
 
 // ───────────────────────── Live leg
-// Titik ini masih mungkin sah jadi swing: paling ekstrem dibanding "swingLen" bar di kirinya
+// This point can still become a swing: it is the extreme of the "swingLen" bars to its left
 leftOk(array<Bar> src, int idx, float price, bool isHigh) =>
     [i, p] = extremeIn(src, idx - swingLen - 1, idx - 1, isHigh)
     na(i) or (isHigh ? price >= p : price <= p)
 
-// Pakai lagi gambar yang ada kalau titiknya sama; kalau berubah baru dihitung ulang
+// Reuse the existing drawing if the points are the same; recalculate only when they change
 syncLive(Leg cur, int a, int b, float pa, float pb) =>
     Leg g = cur
     bool same = false
@@ -469,12 +469,12 @@ syncLive(Leg cur, int a, int b, float pa, float pb) =>
 var Leg live = na
 var Leg liveExt = na
 if barstate.islast or barstate.islastconfirmedhistory
-    // Leg live biasa
+    // Regular live leg
     int   a1 = na
     int   b1 = na
     float pa1 = na
     float pb1 = na
-    // Leg terakhir yang ujungnya sudah dilewati harga
+    // Last leg whose end has been passed by price
     int   a2 = na
     int   b2 = na
     float pa2 = na
@@ -486,7 +486,7 @@ if barstate.islast or barstate.islastconfirmedhistory
         float sp = s0.price
         float prevP = na
         bool extended = false
-        // Swing terakhir dilewati tanpa ada swing lawan yang layak di antaranya: ujungnya pindah ke ekstrem baru
+        // The last swing was passed with no valid opposite swing in between: its end moves to the new extreme
         [ie, pe] = extremeIn(bars, si, bar_index, up)
         if not na(ie)
             if up ? pe > sp : pe < sp
@@ -514,7 +514,7 @@ if barstate.islast or barstate.islastconfirmedhistory
                     si := x1
                     sp := xp
             if legMode == "All legs" or trend == (up ? -1 : 1)
-                // Swing awal yang belum sah baru dipakai setelah harga berbalik minimal 50%
+                // An unconfirmed starting swing is used only after price retraces at least 50%
                 if na(prevP) or math.abs(p1 - sp) >= 0.5 * math.abs(sp - prevP)
                     a1 := si
                     b1 := e1
@@ -530,7 +530,7 @@ if barstate.islast or barstate.islastconfirmedhistory
                         pb1 := p2
     live := syncLive(live, a1, b1, pa1, pb1)
     liveExt := syncLive(liveExt, a2, b2, pa2, pb2)
-    // Versi lama dari leg yang sedang memanjang disembunyikan supaya tidak bertumpuk
+    // Hide the old version of a leg that is still extending so they do not overlap
     if legs.size() > 0
         Leg q = legs.last()
         q.hidden := false
@@ -540,7 +540,7 @@ if barstate.islast or barstate.islastconfirmedhistory
             eraseLeg(q)
 
 // ───────────────────────── Render
-// Hanya leg yang tersisa di akhir data yang dihitung profilnya, satu per bar supaya tidak menumpuk di satu bar
+// Only legs left at the end of the data get a profile, one per bar so the work does not pile up on one bar
 if bar_index >= last_bar_index - maxLegs - 5 and legs.size() > 0
     bool all = barstate.islast or barstate.islastconfirmedhistory
     for i = legs.size() - 1 to 0

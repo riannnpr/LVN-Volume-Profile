@@ -136,9 +136,6 @@ Lower Swing Lookback for more swings, raise it for fewer. `All legs` also adds t
 **Does it have alerts?**
 No, this version has no alerts.
 
-**Why are the tooltips in Indonesian?**
-The setting names are in English, while the tooltips and code comments are in Indonesian. The tables above cover the same settings in English.
-
 ## Feedback
 
 Found a bug or have an idea? [Open an issue](../../issues) with your symbol, timeframe and a screenshot, or reach out to [@riannnpr on X](https://x.com/riannnpr). Changes are listed in the [changelog](CHANGELOG.md).
